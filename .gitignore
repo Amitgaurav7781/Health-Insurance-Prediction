@@ -12,4 +12,11 @@ data/*.db
 .coverage
 htmlcov/
 scratch/
+# MS Word temp files
+~$*.docx
 mlflow.db
+
+# Notebook outputs
+notebooks/data/
+notebooks/models/
+notebooks/reports/
