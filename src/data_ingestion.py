@@ -11,7 +11,9 @@ logger = logging.getLogger(__name__)
 DATA_URL = "https://raw.githubusercontent.com/stedy/Machine-Learning-with-R-datasets/master/insurance.csv"
 
 def load_params(config_path: str = "params.yaml") -> dict:
-    """Load configuration parameters cleanly."""
+    """Load configuration parameters cleanly with fallback for notebook execution."""
+    if not os.path.exists(config_path) and os.path.exists(os.path.join("..", config_path)):
+        config_path = os.path.join("..", config_path)
     with open(config_path, "r") as f:
         return yaml.safe_load(f)
 
