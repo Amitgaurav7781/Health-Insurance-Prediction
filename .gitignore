@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+mlruns/
+models/*.pkl
+models/*.joblib
+data/raw/
+data/processed/
+data/*.db
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+scratch/
+mlflow.db
