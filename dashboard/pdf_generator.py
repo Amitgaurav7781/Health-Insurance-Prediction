@@ -53,11 +53,11 @@ def generate_pdf_bytes(patient: dict, pred_cost: float, low_bound: float, high_b
     pdf.set_font("Arial", "", 10)
 
     if patient["smoker"] == "yes":
-        pdf.multi_cell(0, 6, "• Smoking is the single primary multiplier for medical insurance costs. Quitting smoking can reduce annual charges by up to 65%.")
+        pdf.multi_cell(0, 6, "- Smoking is the single primary multiplier for medical insurance costs. Quitting smoking can reduce annual charges by up to 65%.")
     else:
-        pdf.multi_cell(0, 6, "• Non-smoker profile maintains a significantly lower baseline risk tier.")
+        pdf.multi_cell(0, 6, "- Non-smoker profile maintains a significantly lower baseline risk tier.")
 
     if patient["bmi"] >= 30:
-        pdf.multi_cell(0, 6, "• BMI is in the obese category (>= 30). Combined with smoking status, this creates exponential expenditure increase.")
+        pdf.multi_cell(0, 6, "- BMI is in the obese category (>= 30). Combined with smoking status, this creates exponential expenditure increase.")
 
     return pdf.output()
