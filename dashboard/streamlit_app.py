@@ -114,7 +114,7 @@ with tab2:
 
 with tab3:
     st.subheader("📄 Download Formal Patient PDF Report")
-    pdf_data = generate_pdf_bytes(input_data, pred_cost, low_bound, high_bound)
+    pdf_data = bytes(generate_pdf_bytes(input_data, pred_cost, low_bound, high_bound))
     st.download_button(
         label="📥 Download PDF Patient Report",
         data=pdf_data,

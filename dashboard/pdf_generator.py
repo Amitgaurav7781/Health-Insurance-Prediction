@@ -60,4 +60,4 @@ def generate_pdf_bytes(patient: dict, pred_cost: float, low_bound: float, high_b
     if patient["bmi"] >= 30:
         pdf.multi_cell(0, 6, "- BMI is in the obese category (>= 30). Combined with smoking status, this creates exponential expenditure increase.")
 
-    return pdf.output()
+    return bytes(pdf.output())
