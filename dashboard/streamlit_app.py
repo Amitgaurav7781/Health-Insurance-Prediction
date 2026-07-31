@@ -1,4 +1,11 @@
+import sys
 import os
+
+# Ensure project root directory is in sys.path for Streamlit
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -7,7 +14,10 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 from src.data_preprocessing import create_features
-from dashboard.pdf_generator import generate_pdf_bytes
+try:
+    from dashboard.pdf_generator import generate_pdf_bytes
+except ImportError:
+    from pdf_generator import generate_pdf_bytes
 
 st.set_page_config(
     page_title="Medical Cost Predictor & Risk Assessment",
